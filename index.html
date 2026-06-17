@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scroll Animation — Strawberry Bottle Reveal</title>
+  <meta name="description"
+    content="An immersive scroll-driven animation of a strawberry bottle emerging from a splash of pink liquid." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --pink: #e8a0b0;
+      --dark-pink: #c05070;
+      --deep: #1a0810;
+      --light: #fff5f7;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0d0007;
+      font-family: 'Outfit', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ─── LOADER ─── */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #0d0007;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-ring {
+      width: 64px;
+      height: 64px;
+      border: 3px solid rgba(232, 160, 176, 0.2);
+      border-top-color: #e8a0b0;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 24px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loader-text {
+      font-size: 14px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(232, 160, 176, 0.7);
+    }
+
+    #loader-progress {
+      margin-top: 12px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #e8a0b0;
+      letter-spacing: -0.02em;
+    }
+
+    .loader-bar-wrap {
+      margin-top: 16px;
+      width: 200px;
+      height: 3px;
+      background: rgba(232, 160, 176, 0.15);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    #loader-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #e8a0b0, #c05070);
+      border-radius: 99px;
+      transition: width 0.1s linear;
+    }
+
+    /* ─── HERO INTRO SECTION ─── */
+    .intro-section {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(192, 80, 112, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .intro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232, 160, 176, 0.1);
+      border: 1px solid rgba(232, 160, 176, 0.25);
+      border-radius: 99px;
+      padding: 6px 18px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e8a0b0;
+      margin-bottom: 28px;
+      backdrop-filter: blur(8px);
+    }
+
+    .intro-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: #e8a0b0;
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(0.7);
+      }
+    }
+
+    .intro-title {
+      font-size: clamp(48px, 8vw, 100px);
+      font-weight: 900;
+      line-height: 1;
+      text-align: center;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #fff 0%, #e8a0b0 50%, #c05070 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+    }
+
+    .intro-subtitle {
+      font-size: clamp(14px, 2vw, 18px);
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 0.04em;
+      text-align: center;
+      max-width: 400px;
+      margin-bottom: 48px;
+      line-height: 1.6;
+    }
+
+    .scroll-indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: float 2.5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(8px);
+      }
+    }
+
+    .scroll-indicator span {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .scroll-arrow {
+      width: 28px;
+      height: 28px;
+      border-right: 2px solid rgba(232, 160, 176, 0.5);
+      border-bottom: 2px solid rgba(232, 160, 176, 0.5);
+      transform: rotate(45deg);
+    }
+
+    /* ─── CANVAS SECTION ─── */
+    .canvas-section {
+      /* tall enough for 240 frames × ~8px each = ~1920px of scroll */
+      height: 3000px;
+      position: relative;
+    }
+
+    .canvas-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Ambient glow behind canvas */
+    .canvas-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 100% 80% at 50% 50%, rgba(192, 80, 112, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #frameCanvas {
+      position: relative;
+      z-index: 1;
+      display: block;
+      max-width: 100%;
+      max-height: 100vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* ─── HUD overlay on canvas ─── */
+    .canvas-hud {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      padding: 10px 24px;
+      pointer-events: none;
+    }
+
+    .hud-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .hud-progress-track {
+      width: 140px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    #hud-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #e8a0b0, #c05070);
+      border-radius: 99px;
+      transition: width 0.05s linear;
+    }
+
+    #hud-frame-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: #e8a0b0;
+      min-width: 44px;
+      text-align: right;
+    }
+
+    /* ─── OUTRO SECTION ─── */
+    .outro-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .outro-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 50% 40%, rgba(192, 80, 112, 0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .outro-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #e8a0b0;
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .outro-title {
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      text-align: center;
+      line-height: 1.05;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease 0.1s, transform 0.8s ease 0.1s;
+    }
+
+    .outro-title span {
+      background: linear-gradient(135deg, #e8a0b0, #c05070);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .outro-desc {
+      font-size: clamp(15px, 2vw, 18px);
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.5);
+      text-align: center;
+      max-width: 520px;
+      margin-bottom: 48px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+    }
+
+    .outro-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #e8a0b0, #c05070);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+      padding: 14px 32px;
+      border-radius: 99px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.8s ease 0.3s;
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+      box-shadow: 0 0 40px rgba(192, 80, 112, 0.3);
+    }
+
+    .outro-cta:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 60px rgba(192, 80, 112, 0.5);
+    }
+
+    .outro-section.visible .outro-eyebrow,
+    .outro-section.visible .outro-title,
+    .outro-section.visible .outro-desc {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .outro-section.visible .outro-cta {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ─── Floating particles ─── */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 160, 176, 0.6), transparent 70%);
+      animation: drift linear infinite;
+    }
+
+    @keyframes drift {
+      0% {
+        transform: translateY(110vh) scale(0);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+        transform: translateY(90vh) scale(1);
+      }
+
+      90% {
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: translateY(-10vh) scale(0.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-ring"></div>
+    <div class="loader-text">Loading Frames</div>
+    <div id="loader-progress">0%</div>
+    <div class="loader-bar-wrap">
+      <div id="loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Intro section -->
+  <section class="intro-section">
+    <div class="intro-bg"></div>
+    <div class="intro-badge">Scroll Experience</div>
+    <h1 class="intro-title">The Reveal</h1>
+    <p class="intro-subtitle">Scroll down to witness a bottle emerge from a world of liquid motion.</p>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- Canvas (scroll-driven animation) -->
+  <section class="canvas-section" id="canvasSection">
+    <div class="canvas-sticky">
+      <div class="canvas-glow"></div>
+      <canvas id="frameCanvas"></canvas>
+
+      <!-- HUD -->
+      <div class="canvas-hud">
+        <span class="hud-label">Animation</span>
+        <div class="hud-progress-track">
+          <div id="hud-progress-fill"></div>
+        </div>
+        <span id="hud-frame-count">1 / 240</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Outro section -->
+  <section class="outro-section" id="outroSection">
+    <div class="outro-bg"></div>
+    <p class="outro-eyebrow">Experience Complete</p>
+    <h2 class="outro-title">Pure. Natural.<br /><span>Refreshing.</span></h2>
+    <p class="outro-desc">
+      Crafted from the finest strawberries, this is more than a drink —
+      it's a moment of pure indulgence, bottled just for you.
+    </p>
+    <button class="outro-cta" onclick="scrollToTop()">
+      ↑ &nbsp; Replay Animation
+    </button>
+  </section>
+
+  <script>
+    // ─── CONFIG ───────────────────────────────────────────────
+    const TOTAL_FRAMES = 240;
+    const FRAMES_DIR = './ezgif-3de1a480b44bd9f0-jpg/';
+    const PRELOAD_BATCH = 10; // load 10 at a time to keep it snappy
+
+    // ─── STATE ────────────────────────────────────────────────
+    const images = new Array(TOTAL_FRAMES).fill(null);
+    let loadedCount = 0;
+    let ready = false;
+    let currentFrame = 0;
+
+    const canvas = document.getElementById('frameCanvas');
+    const ctx = canvas.getContext('2d');
+    const loader = document.getElementById('loader');
+    const loaderP = document.getElementById('loader-progress');
+    const loaderB = document.getElementById('loader-bar');
+    const hudFill = document.getElementById('hud-progress-fill');
+    const hudCount = document.getElementById('hud-frame-count');
+
+    // ─── PARTICLES ────────────────────────────────────────────
+    (function spawnParticles() {
+      const wrap = document.getElementById('particles');
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 120 + 40;
+        p.style.cssText = `
+          width: ${size}px;
+          height: ${size}px;
+          left: ${Math.random() * 100}%;
+          animation-duration: ${Math.random() * 14 + 10}s;
+          animation-delay: ${Math.random() * -20}s;
+          opacity: ${Math.random() * 0.12 + 0.03};
+        `;
+        wrap.appendChild(p);
+      }
+    })();
+
+    // ─── HELPERS ──────────────────────────────────────────────
+    function frameName(i) {
+      // i is 0-indexed → frame files are 001..240
+      const n = String(i + 1).padStart(3, '0');
+      return `${FRAMES_DIR}ezgif-frame-${n}.jpg`;
+    }
+
+    function setCanvasSize(img) {
+      canvas.width = img.naturalWidth || img.width;
+      canvas.height = img.naturalHeight || img.height;
+    }
+
+    function drawFrame(index) {
+      const img = images[index];
+      if (!img) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0);
+    }
+
+    // ─── FRAME LOADING ────────────────────────────────────────
+    function loadAllFrames() {
+      return new Promise(resolve => {
+        let resolved = false;
+
+        function onLoad() {
+          loadedCount++;
+          const pct = Math.round((loadedCount / TOTAL_FRAMES) * 100);
+          loaderP.textContent = pct + '%';
+          loaderB.style.width = pct + '%';
+
+          // First frame ready — size the canvas
+          if (loadedCount === 1 && images[0]) {
+            setCanvasSize(images[0]);
+            drawFrame(0);
+          }
+
+          if (loadedCount >= TOTAL_FRAMES && !resolved) {
+            resolved = true;
+            resolve();
+          }
+        }
+
+        for (let i = 0; i < TOTAL_FRAMES; i++) {
+          const img = new Image();
+          img.src = frameName(i);
+          img.onload = () => { images[i] = img; onLoad(); };
+          img.onerror = onLoad; // still count even on error
+        }
+      });
+    }
+
+    // ─── SCROLL LOGIC ─────────────────────────────────────────
+    function getScrollProgress() {
+      const section = document.getElementById('canvasSection');
+      const rect = section.getBoundingClientRect();
+      const sectionH = section.offsetHeight - window.innerHeight;
+      const scrolled = -rect.top;
+      return Math.max(0, Math.min(1, scrolled / sectionH));
+    }
+
+    let rafPending = false;
+
+    function onScroll() {
+      if (!ready) return;
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        const progress = getScrollProgress();
+        const frameIndex = Math.min(
+          TOTAL_FRAMES - 1,
+          Math.floor(progress * TOTAL_FRAMES)
+        );
+
+        if (frameIndex !== currentFrame) {
+          currentFrame = frameIndex;
+          drawFrame(currentFrame);
+        }
+
+        // Update HUD
+        const pct = Math.round(progress * 100);
+        hudFill.style.width = pct + '%';
+        hudCount.textContent = `${currentFrame + 1} / ${TOTAL_FRAMES}`;
+      });
+    }
+
+    // ─── OUTRO OBSERVER ───────────────────────────────────────
+    const outroSection = document.getElementById('outroSection');
+    const outroObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) outroSection.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+    outroObserver.observe(outroSection);
+
+    // ─── SCROLL TO TOP ────────────────────────────────────────
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ─── INIT ─────────────────────────────────────────────────
+    async function init() {
+      await loadAllFrames();
+      ready = true;
+
+      // Hide loader
+      loader.classList.add('hidden');
+
+      // Draw frame 0
+      if (images[0]) {
+        setCanvasSize(images[0]);
+        drawFrame(0);
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll(); // run once in case page is already scrolled
+    }
+
+    init();
+  </script>
+</body>
+
+</html>

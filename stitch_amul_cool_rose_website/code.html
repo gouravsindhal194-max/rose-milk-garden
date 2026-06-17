@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Amul Cool - Rose Petal Milk</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config from Guidelines -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#910034",
+                    "primary-container": "#d13c5f",
+                    "surface-variant": "#f4dddf",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#3b2d2f",
+                    "inverse-primary": "#ffb2bc",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#5e5b59",
+                    "on-tertiary-fixed": "#1d1b19",
+                    "outline": "#8c7073",
+                    "primary-fixed-dim": "#ffb2bc",
+                    "tertiary-fixed": "#e7e1de",
+                    "surface-dim": "#ebd5d7",
+                    "on-secondary-fixed": "#281719",
+                    "secondary": "#70585b",
+                    "inverse-on-surface": "#ffecee",
+                    "surface-container-highest": "#f4dddf",
+                    "tertiary-fixed-dim": "#cbc5c2",
+                    "surface-tint": "#b3234a",
+                    "surface-container-low": "#fff0f1",
+                    "on-secondary-container": "#755d5f",
+                    "on-background": "#25181a",
+                    "on-surface": "#25181a",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#debfc2",
+                    "surface-bright": "#fff8f7",
+                    "surface": "#fff8f7",
+                    "on-secondary-fixed-variant": "#574144",
+                    "on-primary-container": "#fffbff",
+                    "tertiary-container": "#777471",
+                    "outline-variant": "#e0bec1",
+                    "on-tertiary-container": "#fffbff",
+                    "secondary-container": "#f8d8db",
+                    "on-tertiary-fixed-variant": "#494644",
+                    "surface-container-high": "#fae3e5",
+                    "primary-fixed": "#ffd9dd",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#594143",
+                    "surface-container": "#ffe9eb",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#400012",
+                    "background": "#fff8f7",
+                    "secondary-fixed": "#fbdbde",
+                    "primary": "#af2148"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "80px",
+                    "md": "24px",
+                    "base": "8px",
+                    "margin-desktop": "120px",
+                    "sm": "12px",
+                    "lg": "48px",
+                    "xs": "4px",
+                    "gutter": "24px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-lg": ["Manrope"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "display": ["Plus Jakarta Sans"],
+                    "label-md": ["Manrope"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Subtle Rose Glow Shadow */
+        .shadow-rose-glow {
+            box-shadow: 0 10px 32px -4px rgba(175, 33, 72, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar Shared Component -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-sm dark:shadow-none bg-transparent">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 mx-auto max-w-screen-2xl">
+<!-- Brand Logo -->
+<div class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary cursor-pointer hover:opacity-80 transition-opacity scale-95 transition-transform">
+                Amul Cool
+            </div>
+<!-- Navigation Links (Desktop) -->
+<div class="hidden md:flex space-x-gutter">
+<a class="text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1 text-label-md font-label-md hover:opacity-80 transition-opacity" href="#">Products</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors text-label-md font-label-md hover:opacity-80 transition-opacity" href="#">Our Story</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors text-label-md font-label-md hover:opacity-80 transition-opacity" href="#">Benefits</a>
+</div>
+<!-- Trailing Action -->
+<div>
+<button class="hidden md:inline-flex items-center justify-center bg-primary text-on-primary px-6 py-2 rounded-xl text-label-md font-label-md hover:opacity-80 transition-opacity hover:-translate-y-0.5 duration-300">
+                    Buy Now
+                </button>
+<button class="md:hidden text-primary p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-[100px]">
+<!-- Hero Section -->
+<section class="relative w-full min-h-[85vh] flex items-center px-margin-mobile md:px-margin-desktop max-w-screen-2xl mx-auto py-xl">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-center w-full relative z-10">
+<!-- Hero Text -->
+<div class="space-y-lg order-2 lg:order-1 text-center lg:text-left">
+<div class="inline-flex items-center space-x-2 bg-surface-container px-4 py-2 rounded-full mb-4">
+<span class="material-symbols-outlined text-primary text-sm">local_florist</span>
+<span class="text-primary text-label-sm font-label-sm uppercase tracking-wider">New Arrival</span>
+</div>
+<h1 class="text-headline-lg-mobile md:text-display font-headline-lg-mobile md:font-display text-on-background">
+                        Purely Refreshing, <br/> Naturally Sweet
+                    </h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-lg mx-auto lg:mx-0">
+                        Experience the delicate balance of farm-fresh milk and hand-picked real rose petals. Our cold-pressed, small-batch rose milk offers a soothing, cooling escape in every sip.
+                    </p>
+<div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-6 pt-4">
+<button class="w-full sm:w-auto bg-primary text-on-primary px-8 py-4 rounded-[1rem] text-label-md font-label-md hover:opacity-90 hover:-translate-y-1 transition-all duration-300 shadow-rose-glow">
+                            Order Now
+                        </button>
+<button class="w-full sm:w-auto border border-primary text-primary px-8 py-4 rounded-[1rem] text-label-md font-label-md hover:bg-surface-container transition-all duration-300 bg-transparent flex items-center justify-center space-x-2">
+<span>Explore Flavors</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Hero Image -->
+<div class="order-1 lg:order-2 flex justify-center lg:justify-end relative group">
+<div class="absolute inset-0 bg-primary/5 rounded-[2rem] transform rotate-3 scale-105 group-hover:rotate-6 transition-transform duration-700 ease-out z-0 blur-3xl"></div>
+<img alt="Amul Cool Rose Petal Milk Bottle" class="relative z-10 w-full max-w-[500px] h-auto object-cover rounded-[2rem] shadow-rose-glow group-hover:-translate-y-2 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMd5MhGlUBbJFJsxh2INM9WTc-uxD0Y62_ELAROtKmqg4QFmIx9KhkNp5m3hSMKUV3wMP510z5odoqk2ZXwX6FAnLL20yJRTJx_nhb1Vlhcc3Ep_SLogVSAjuXQeArNUTm9EySu_HfQtqGWitSZg3rFe8TxfAVWbQAG9e0wlv5-1-yD_Rplm2Hi4LlJ8010ulziuKPuNq2Xg29jRaoqvOjXBXgyeoTJNReFMQeSLyhp_Imc0S9XHQjMxEJ36qPbxc8O94iuLAZMV4"/>
+</div>
+</div>
+<!-- Atmospheric background element -->
+<div class="absolute top-1/4 right-0 w-[600px] h-[600px] bg-primary-container/10 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+<div class="absolute bottom-0 left-[-100px] w-[400px] h-[400px] bg-surface-variant/40 rounded-full blur-[80px] -z-10 pointer-events-none"></div>
+</section>
+<!-- Ingredients Section (Bento Style) -->
+<section class="py-xl px-margin-mobile md:px-margin-desktop max-w-screen-2xl mx-auto bg-surface-container-lowest">
+<div class="text-center mb-xl">
+<h2 class="text-headline-lg font-headline-lg text-on-background mb-4">Crafted with Purity</h2>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-2xl mx-auto">We believe in keeping things simple. Only the finest ingredients make it into our signature rose milk.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Bento Item 1: Farm Fresh Milk -->
+<div class="col-span-1 md:col-span-7 bg-surface p-lg rounded-[1.5rem] shadow-rose-glow flex flex-col justify-center items-start overflow-hidden relative group">
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-surface-container-high rounded-full blur-3xl opacity-50 group-hover:scale-150 transition-transform duration-1000"></div>
+<div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mb-6 text-primary relative z-10">
+<span class="material-symbols-outlined text-3xl">water_drop</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-background mb-2 relative z-10">Fresh Farm Milk</h3>
+<p class="text-body-md font-body-md text-on-surface-variant relative z-10">Sourced directly from local farms, ensuring a creamy, rich texture and high nutritional value in every bottle.</p>
+</div>
+<!-- Bento Item 2: Real Rose Petals -->
+<div class="col-span-1 md:col-span-5 bg-surface p-lg rounded-[1.5rem] shadow-rose-glow flex flex-col justify-center items-start overflow-hidden relative group">
+<div class="absolute -left-10 -bottom-10 w-48 h-48 bg-primary-container/20 rounded-full blur-2xl opacity-50 group-hover:bg-primary-container/30 transition-colors duration-700"></div>
+<div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 text-primary relative z-10">
+<span class="material-symbols-outlined text-3xl fill">local_florist</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-background mb-2 relative z-10">Real Rose Petals</h3>
+<p class="text-body-md font-body-md text-on-surface-variant relative z-10">Infused with real rose extract for a natural, authentic floral aroma and a delicate sweetness.</p>
+</div>
+</div>
+</section>
+<!-- Benefits Section -->
+<section class="py-xl px-margin-mobile md:px-margin-desktop max-w-screen-2xl mx-auto relative">
+<!-- Background Texture -->
+<div class="absolute inset-0 bg-surface-container/30 -z-10" style="background-image: radial-gradient(var(--tw-colors-primary-container) 0.5px, transparent 0.5px); background-size: 24px 24px; opacity: 0.2;"></div>
+<div class="text-center mb-xl">
+<h2 class="text-headline-lg font-headline-lg text-on-background mb-4">The Floral Advantage</h2>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-2xl mx-auto">More than just a delicious drink, our Rose Petal Milk offers natural benefits for your body and mind.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Benefit 1 -->
+<div class="glass-panel p-lg rounded-[1.5rem] text-center hover:-translate-y-2 transition-transform duration-500">
+<div class="w-20 h-20 mx-auto bg-surface rounded-full flex items-center justify-center mb-6 text-secondary shadow-sm">
+<span class="material-symbols-outlined text-4xl">ac_unit</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-background mb-4">Cooling Effect</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Rose acts as a natural coolant, making this the perfect refreshing beverage to soothe your system on warm days.</p>
+</div>
+<!-- Benefit 2 -->
+<div class="glass-panel p-lg rounded-[1.5rem] text-center hover:-translate-y-2 transition-transform duration-500 delay-100">
+<div class="w-20 h-20 mx-auto bg-surface rounded-full flex items-center justify-center mb-6 text-secondary shadow-sm">
+<span class="material-symbols-outlined text-4xl">spa</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-background mb-4">Natural Flavors</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">No artificial colors or synthetic flavors. Just the pure, subtle taste of nature derived directly from petals.</p>
+</div>
+<!-- Benefit 3 -->
+<div class="glass-panel p-lg rounded-[1.5rem] text-center hover:-translate-y-2 transition-transform duration-500 delay-200">
+<div class="w-20 h-20 mx-auto bg-surface rounded-full flex items-center justify-center mb-6 text-secondary shadow-sm">
+<span class="material-symbols-outlined text-4xl">done</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-background mb-4">Rich in Calcium</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Packed with all the essential nutrients of premium milk, supporting strong bones and overall health.</p>
+</div>
+</div>
+<div class="text-center mt-xl">
+<button class="bg-primary text-on-primary px-10 py-4 rounded-[1rem] text-label-md font-label-md hover:opacity-90 hover:-translate-y-1 transition-all duration-300 shadow-rose-glow inline-flex items-center space-x-2">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span>Order Yours Today</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Footer Shared Component -->
+<footer class="w-full py-xl bg-surface-container dark:bg-surface-container-highest flat no shadows">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+<!-- Brand & Copyright -->
+<div class="space-y-4">
+<div class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary">
+                    Amul Cool
+                </div>
+<p class="text-body-md font-body-md text-on-surface-variant dark:text-surface-variant">
+                    © 2024 Amul Cool. Purely Refreshing.
+                </p>
+</div>
+<!-- Links Column 1 -->
+<div class="flex flex-col space-y-2">
+<h4 class="text-label-sm font-label-sm text-primary dark:text-inverse-primary font-bold uppercase tracking-wider mb-2">Legal</h4>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors focus:ring-2 ring-primary dark:ring-inverse-primary outline-none rounded" href="#">Privacy Policy</a>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors focus:ring-2 ring-primary dark:ring-inverse-primary outline-none rounded" href="#">Terms of Service</a>
+</div>
+<!-- Links Column 2 -->
+<div class="flex flex-col space-y-2">
+<h4 class="text-label-sm font-label-sm text-primary dark:text-inverse-primary font-bold uppercase tracking-wider mb-2">Connect</h4>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors focus:ring-2 ring-primary dark:ring-inverse-primary outline-none rounded" href="#">Contact Us</a>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors focus:ring-2 ring-primary dark:ring-inverse-primary outline-none rounded" href="#">Store Locator</a>
+</div>
+</div>
+</footer>
+</body></html>
